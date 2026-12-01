@@ -6,7 +6,12 @@
     <div class="container text-center mt-4 mb-4">
     <h3>Data Mahasiswa</h3>
     </div>
-    <button type="button" class="btn-solid theme-success mb-4">Tambah +</button>
+    <a href="/tambahmahasiswa" type="button" class="btn-solid theme-success mb-4">Tambah +</a>
+    @if (session('success'))
+    <div class="alert theme-success" role="alert">
+        <p>{{ session('success') }}</p>
+    </div>
+    @endif
     <div class="border rounded overflow-hidden">
     <table class="table table-striped mb-0">
     <thead>
@@ -22,9 +27,10 @@
         </tr>
   </thead>
   <tbody>
+    <?php $no = 1; ?>
     @foreach ($datas as $data)
         <tr>
-        <th scope="row">1</th>
+        <th scope="row">{{ $no++ }}</th>
         <td>{{ $data->nama }}</td>
         <td>{{ $data->nim }}</td>
         <td>{{ $data->prodi }}</td>
@@ -37,6 +43,7 @@
         </td>
         </tr>
     @endforeach
+     <?php $no = 1; ?>
   </tbody>
   </table>
 </div>

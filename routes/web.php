@@ -36,5 +36,6 @@ Route::get('/profile', function () {
 Route::get('/berita', [BeritaController::class, 'tampilBerita']); 
 Route::get('/berita/{slug}', [BeritaController::class, 'getBerita']);
 
-Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
-
+Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
+Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
+Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');

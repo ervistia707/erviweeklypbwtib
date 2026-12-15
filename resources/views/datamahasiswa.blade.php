@@ -38,8 +38,8 @@
         <td>{{ $data->nohp }}</td>
         <td>{{ $data->foto }}</td>
         <td>
-            <button type="button" class="btn-solid theme-primary">Edit</button>
-            <button type="button" class="btn-solid theme-danger">Delete</button>
+            <a href="/tampildata/{{ $data->id }}" type="button" class="btn-solid theme-primary">Edit</a>
+            <a href="/hapusdata/{{ $data->id }}" type="button" class="btn-solid theme-danger" onclick="return confirm('r u sure to delete this data?')">Delete</a>
         </td>
         </tr>
     @endforeach
